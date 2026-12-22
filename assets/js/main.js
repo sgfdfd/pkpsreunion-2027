@@ -95,18 +95,36 @@
               <button type="button" data-language="en">EN</button>
             </div>
           </div>
-          <button class="menu-btn" type="button" aria-label="মেনু খুলুন" aria-expanded="false">☰</button>
+          <button class="menu-btn" type="button" aria-label="মেনু খুলুন" aria-expanded="false">
+            <span></span>
+            <span></span>
+            <span></span>
+          </button>
         </nav>
       </header>`;
 
     const activeLink = header.querySelector(`[data-page="${path}"]`);
     if (activeLink) activeLink.classList.add("active");
+    if (path === "index.html" && window.location.hash === "#notice") {
+      header.querySelector('a[href="index.html#notice"]')?.classList.add("active");
+    }
 
     const menuButton = header.querySelector(".menu-btn");
     const navLinks = header.querySelector(".nav-links");
     menuButton.addEventListener("click", () => {
       const open = navLinks.classList.toggle("open");
+      menuButton.classList.toggle("open", open);
       menuButton.setAttribute("aria-expanded", String(open));
+      menuButton.setAttribute("aria-label", open ? "মেনু বন্ধ করুন" : "মেনু খুলুন");
+    });
+
+    navLinks.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", () => {
+        navLinks.classList.remove("open");
+        menuButton.classList.remove("open");
+        menuButton.setAttribute("aria-expanded", "false");
+        menuButton.setAttribute("aria-label", "মেনু খুলুন");
+      });
     });
 
     document.querySelectorAll("[data-language]").forEach((button) => {
