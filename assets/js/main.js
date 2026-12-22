@@ -9,7 +9,7 @@
       noticeLabel:"নোটিশ", notice1:"Reunion 2027-এর নিবন্ধন এখন শুরু।", notice2:"নিজের পুরনো ছবি গ্যালারিতে যোগ করতে যোগাযোগ করুন।", notice3:"তারিখ ও ভেন্যু পরবর্তীতে জানানো হবে।",
       heroEyebrow:"একসাথে আবার • ২০২৭", heroTitle:"পুরনো বন্ধন,<br><em>নতুন স্মৃতি</em>", heroText:"যেখানে মিশবে পুরোনো হাসি আর নতুন গল্প। আমাদের Reunion 2027-এর এই বিশেষ যাত্রায় তোমার জন্য আমন্ত্রণ রইল।",
       viewEvents:"ইভেন্ট দেখুন", memories:"স্মৃতিচিহ্ন", heroSlideLabel:"চিরকালের বন্ধু",
-      navHome:"হোম", navAbout:"আমাদের সম্পর্কে", navEvents:"ইভেন্ট ও অনুষ্ঠান", navGallery:"মেমোরিজ / গ্যালারি", navRegistration:"নিবন্ধন", navParticipants:"অংশগ্রহণকারী তালিকা", navContact:"যোগাযোগ",
+      navHome:"Home", navAbout:"About Us", navEvents:"Events", navGallery:"Gallery", navParticipants:"Participants", navRegistration:"Registration", navNotice:"Notice", navContact:"Contact",
       countdownEyebrow:"এখনই প্রস্তুতি শুরু", countdownTitle:"Reunion শুরু হতে বাকি", days:"দিন", hours:"ঘণ্টা", minutes:"মিনিট", seconds:"সেকেন্ড",
       storyEyebrow:"আমাদের গল্প", storyTitle:"হাজার স্মৃতি,<br>একটা পরিবার", storyText:"বিদ্যালয়ের বাগান, শ্রেণিকক্ষের হাসি আর বন্ধুত্বের প্রতিটা মুহূর্ত আজও হৃদয়ে জীবন্ত। এই Reunion কেবল একটি অনুষ্ঠান নয়—এটি আবার ফিরে পাওয়া পথ।", storyLink:"আমাদের গল্প পড়ুন",
       footerText:"© ২০২৭ Rajatp KPS Reunion. সবার জন্য ভালোবাসা।",
@@ -24,7 +24,7 @@
       noticeLabel:"NOTICE", notice1:"Registration for Reunion 2027 has started.", notice2:"Contact us to add your old photos to the gallery.", notice3:"Date and venue will be announced later.",
       heroEyebrow:"TOGETHER AGAIN • 2027", heroTitle:"Old friendships,<br><em>new memories</em>", heroText:"A place where old smiles and new stories meet. We warmly invite you to Reunion 2027.",
       viewEvents:"View events", memories:"Memories", heroSlideLabel:"Friends forever",
-      navHome:"Home", navAbout:"About Us", navEvents:"Event & Programs", navGallery:"Memories / Gallery", navRegistration:"Registration", navParticipants:"Participant List", navContact:"Contact Us",
+      navHome:"Home", navAbout:"About Us", navEvents:"Events", navGallery:"Gallery", navParticipants:"Participants", navRegistration:"Registration", navNotice:"Notice", navContact:"Contact",
       countdownEyebrow:"PREPARATION STARTS NOW", countdownTitle:"Reunion starts in", days:"Days", hours:"Hours", minutes:"Minutes", seconds:"Seconds",
       storyEyebrow:"OUR STORY", storyTitle:"A thousand memories,<br>one family", storyText:"The school garden, classroom laughter and every moment of friendship still live in our hearts. Reunion is more than an event—it is a way back.", storyLink:"Read our story",
       footerText:"© 2027 Rajatp KPS Reunion. Love for everyone.",
@@ -73,20 +73,21 @@
             <img class="header-logo" src="assets/images/header-logo.svg" alt="Rajatp KPS">
           </a>
           <div class="nav-links">
-            <a href="index.html" data-page="index.html" data-i18n-nav="navHome">হোম</a>
-            <a href="about.html" data-page="about.html" data-i18n-nav="navAbout">আমাদের সম্পর্কে</a>
-            <a href="events.html" data-page="events.html" data-i18n-nav="navEvents">ইভেন্ট ও অনুষ্ঠান</a>
-            <a href="gallery.html" data-page="gallery.html" data-i18n-nav="navGallery">মেমোরিজ / গ্যালারি</a>
+            <a href="index.html" data-page="index.html" data-i18n-nav="navHome">Home</a>
+            <a href="about.html" data-page="about.html" data-i18n-nav="navAbout">About Us</a>
+            <a href="events.html" data-page="events.html" data-i18n-nav="navEvents">Events</a>
+            <a href="gallery.html" data-page="gallery.html" data-i18n-nav="navGallery">Gallery</a>
+            <a href="participants.html" data-page="participants.html" data-i18n-nav="navParticipants">Participants</a>
             <a class="registration-link" href="registration.html" data-page="registration.html" aria-label="নিবন্ধন">
               <svg class="registration-icon" viewBox="0 0 24 24" aria-hidden="true">
                 <path d="M15 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-10"></path>
                 <path d="M9 14l7-7 3 3-7 7H9v-3z"></path>
                 <path d="M14 9l3 3"></path>
               </svg>
-              <span data-i18n-nav="navRegistration">নিবন্ধন</span>
+              <span data-i18n-nav="navRegistration">Registration</span>
             </a>
-            <a href="participants.html" data-page="participants.html" data-i18n-nav="navParticipants">অংশগ্রহণকারী তালিকা</a>
-            <a class="nav-cta" href="contact.html" data-page="contact.html" data-i18n-nav="navContact">যোগাযোগ</a>
+            <a href="index.html#notice" data-i18n-nav="navNotice">Notice</a>
+            <a class="nav-cta" href="contact.html" data-page="contact.html" data-i18n-nav="navContact">Contact</a>
           </div>
           <div class="header-tools">
             <div class="language-switch" aria-label="Language">
@@ -128,12 +129,14 @@
             <span class="brand-name">RAJATP KPS <small>REUNION 2027</small></span>
           </a>
           <div class="footer-links">
-            <a href="about.html" data-i18n-nav="navAbout">আমাদের সম্পর্কে</a>
-            <a href="events.html" data-i18n-nav="navEvents">ইভেন্ট ও অনুষ্ঠান</a>
-            <a href="gallery.html" data-i18n-nav="navGallery">মেমোরিজ / গ্যালারি</a>
-            <a href="registration.html" data-i18n-nav="navRegistration">নিবন্ধন</a>
-            <a href="participants.html" data-i18n-nav="navParticipants">অংশগ্রহণকারী তালিকা</a>
-            <a href="contact.html" data-i18n-nav="navContact">যোগাযোগ</a>
+            <a href="index.html" data-i18n-nav="navHome">Home</a>
+            <a href="about.html" data-i18n-nav="navAbout">About Us</a>
+            <a href="events.html" data-i18n-nav="navEvents">Events</a>
+            <a href="gallery.html" data-i18n-nav="navGallery">Gallery</a>
+            <a href="participants.html" data-i18n-nav="navParticipants">Participants</a>
+            <a href="registration.html" data-i18n-nav="navRegistration">Registration</a>
+            <a href="index.html#notice" data-i18n-nav="navNotice">Notice</a>
+            <a href="contact.html" data-i18n-nav="navContact">Contact</a>
           </div>
         </div>
         <div class="footer-copy" data-i18n="footerText">© ২০২৭ Rajatp KPS Reunion. সবার জন্য ভালোবাসা।</div>
