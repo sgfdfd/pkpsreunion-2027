@@ -1,0 +1,271 @@
+(function () {
+  const path = window.location.pathname.split("/").pop() || "index.html";
+  const header = document.getElementById("header");
+  const footer = document.getElementById("footer");
+  const config = { language: localStorage.getItem("reunion2027-language") || "bn" };
+
+  const translations = {
+    bn: {
+      noticeLabel:"নোটিশ", notice1:"Reunion 2027-এর নিবন্ধন এখন শুরু।", notice2:"নিজের পুরনো ছবি গ্যালারিতে যোগ করতে যোগাযোগ করুন।", notice3:"তারিখ ও ভেন্যু পরবর্তীতে জানানো হবে।",
+      heroEyebrow:"একসাথে আবার • ২০২৭", heroTitle:"পুরনো বন্ধন,<br><em>নতুন স্মৃতি</em>", heroText:"যেখানে মিশবে পুরোনো হাসি আর নতুন গল্প। আমাদের Reunion 2027-এর এই বিশেষ যাত্রায় তোমার জন্য আমন্ত্রণ রইল।",
+      viewEvents:"ইভেন্ট দেখুন", memories:"স্মৃতিচিহ্ন", heroSlideLabel:"চিরকালের বন্ধু",
+      navHome:"হোম", navAbout:"আমাদের সম্পর্কে", navEvents:"ইভেন্ট ও অনুষ্ঠান", navGallery:"মেমোরিজ / গ্যালারি", navRegistration:"নিবন্ধন", navParticipants:"অংশগ্রহণকারী তালিকা", navContact:"যোগাযোগ",
+      countdownEyebrow:"এখনই প্রস্তুতি শুরু", countdownTitle:"Reunion শুরু হতে বাকি", days:"দিন", hours:"ঘণ্টা", minutes:"মিনিট", seconds:"সেকেন্ড",
+      storyEyebrow:"আমাদের গল্প", storyTitle:"হাজার স্মৃতি,<br>একটা পরিবার", storyText:"বিদ্যালয়ের বাগান, শ্রেণিকক্ষের হাসি আর বন্ধুত্বের প্রতিটা মুহূর্ত আজও হৃদয়ে জীবন্ত। এই Reunion কেবল একটি অনুষ্ঠান নয়—এটি আবার ফিরে পাওয়া পথ।", storyLink:"আমাদের গল্প পড়ুন",
+      footerText:"© ২০২৭ Rajatp KPS Reunion. সবার জন্য ভালোবাসা।",
+      aboutEyebrow:"আমাদের পরিচয়", aboutTitle:"যেখানে শুরু হয়েছিল<br><em>বন্ধুত্বের গল্প</em>",
+      eventsEyebrow:"দিনটি কীভাবে কাটবে", eventsTitle:"Reunion <em>সূচি</em>",
+      galleryEyebrow:"স্মৃতির ঝাঁপি", galleryTitle:"কিছু পুরনো <em>ছবি</em>",
+      contactEyebrow:"যোগাযোগ করুন", contactTitle:"কথা বলি,<br><em>পরে দেখা করি</em>", contactText:"অনুষ্ঠানের তথ্য, যোগ দিতে বা সাহায্য পেতে আমাদের লিখতে পারো।",
+      registrationEyebrow:"Reunion 2027", registrationTitle:"অংশগ্রহণের জন্য <em>নিবন্ধন</em>",
+      participantsEyebrow:"যারা আসছেন", participantsTitle:"অংশগ্রহণকারী <em>তালিকা</em>"
+    },
+    en: {
+      noticeLabel:"NOTICE", notice1:"Registration for Reunion 2027 has started.", notice2:"Contact us to add your old photos to the gallery.", notice3:"Date and venue will be announced later.",
+      heroEyebrow:"TOGETHER AGAIN • 2027", heroTitle:"Old friendships,<br><em>new memories</em>", heroText:"A place where old smiles and new stories meet. We warmly invite you to Reunion 2027.",
+      viewEvents:"View events", memories:"Memories", heroSlideLabel:"Friends forever",
+      navHome:"Home", navAbout:"About Us", navEvents:"Event & Programs", navGallery:"Memories / Gallery", navRegistration:"Registration", navParticipants:"Participant List", navContact:"Contact Us",
+      countdownEyebrow:"PREPARATION STARTS NOW", countdownTitle:"Reunion starts in", days:"Days", hours:"Hours", minutes:"Minutes", seconds:"Seconds",
+      storyEyebrow:"OUR STORY", storyTitle:"A thousand memories,<br>one family", storyText:"The school garden, classroom laughter and every moment of friendship still live in our hearts. Reunion is more than an event—it is a way back.", storyLink:"Read our story",
+      footerText:"© 2027 Rajatp KPS Reunion. Love for everyone.",
+      aboutEyebrow:"ABOUT US", aboutTitle:"Where it all began:<br><em>the friendship story</em>",
+      eventsEyebrow:"HOW THE DAY UNFOLDS", eventsTitle:"Reunion <em>schedule</em>",
+      galleryEyebrow:"MEMORY ALBUM", galleryTitle:"Some old <em>photos</em>",
+      contactEyebrow:"GET IN TOUCH", contactTitle:"Let's talk,<br><em>and meet again</em>", contactText:"Write to us for event details, registration or assistance.",
+      registrationEyebrow:"REUNION 2027", registrationTitle:"Register to <em>participate</em>",
+      participantsEyebrow:"WHO IS ATTENDING", participantsTitle:"Participant <em>List</em>"
+    }
+  };
+
+  function applyLanguage() {
+    const language = config.language;
+    document.documentElement.lang = language;
+    document.querySelectorAll("[data-i18n]").forEach((element) => {
+      const key = element.dataset.i18n;
+      if (key.startsWith("notice") && key !== "noticeLabel" && config.notice?.length) {
+        const noticeIndex = Number(key.replace("notice", "")) - 1;
+        if (config.notice[noticeIndex]) {
+          element.textContent = config.notice[noticeIndex];
+          return;
+        }
+      }
+      if (translations[language][key]) element.textContent = translations[language][key];
+    });
+    document.querySelectorAll("[data-i18n-html]").forEach((element) => {
+      const key = element.dataset.i18nHtml;
+      if (translations[language][key]) element.innerHTML = translations[language][key];
+    });
+    document.querySelectorAll("[data-i18n-nav]").forEach((element) => {
+      const key = element.dataset.i18nNav;
+      if (translations[language][key]) element.textContent = translations[language][key];
+    });
+  }
+
+  if (config.favicon) {
+    document.querySelectorAll('link[rel~="icon"]').forEach((link) => link.href = config.favicon);
+  }
+
+  if (header) {
+    header.innerHTML = `
+      <header class="site-header">
+        <nav class="nav-wrap" aria-label="প্রধান মেনু">
+          <a class="brand" href="index.html" aria-label="Reunion home">
+            <img class="header-logo" src="assets/images/header-logo.svg" alt="Rajatp KPS">
+          </a>
+          <div class="nav-links">
+            <a href="index.html" data-page="index.html" data-i18n-nav="navHome">হোম</a>
+            <a href="about.html" data-page="about.html" data-i18n-nav="navAbout">আমাদের সম্পর্কে</a>
+            <a href="events.html" data-page="events.html" data-i18n-nav="navEvents">ইভেন্ট ও অনুষ্ঠান</a>
+            <a href="gallery.html" data-page="gallery.html" data-i18n-nav="navGallery">মেমোরিজ / গ্যালারি</a>
+            <a class="registration-link" href="registration.html" data-page="registration.html" aria-label="নিবন্ধন">
+              <svg class="registration-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M15 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-10"></path>
+                <path d="M9 14l7-7 3 3-7 7H9v-3z"></path>
+                <path d="M14 9l3 3"></path>
+              </svg>
+              <span data-i18n-nav="navRegistration">নিবন্ধন</span>
+            </a>
+            <a href="participants.html" data-page="participants.html" data-i18n-nav="navParticipants">অংশগ্রহণকারী তালিকা</a>
+            <a class="nav-cta" href="contact.html" data-page="contact.html" data-i18n-nav="navContact">যোগাযোগ</a>
+          </div>
+          <div class="header-tools">
+            <div class="language-switch" aria-label="Language">
+              <button type="button" data-language="bn">বাং</button>
+              <button type="button" data-language="en">EN</button>
+            </div>
+          </div>
+          <button class="menu-btn" type="button" aria-label="মেনু খুলুন" aria-expanded="false">☰</button>
+        </nav>
+      </header>`;
+
+    const activeLink = header.querySelector(`[data-page="${path}"]`);
+    if (activeLink) activeLink.classList.add("active");
+
+    const menuButton = header.querySelector(".menu-btn");
+    const navLinks = header.querySelector(".nav-links");
+    menuButton.addEventListener("click", () => {
+      const open = navLinks.classList.toggle("open");
+      menuButton.setAttribute("aria-expanded", String(open));
+    });
+
+    document.querySelectorAll("[data-language]").forEach((button) => {
+      button.classList.toggle("active", button.dataset.language === config.language);
+      button.addEventListener("click", () => {
+        config.language = button.dataset.language;
+        localStorage.setItem("reunion2027-language", config.language);
+        document.querySelectorAll("[data-language]").forEach((item) => item.classList.toggle("active", item === button));
+        applyLanguage();
+      });
+    });
+  }
+
+  if (footer) {
+    footer.innerHTML = `
+      <footer class="site-footer">
+        <div class="footer-wrap">
+          <a class="brand footer-brand" href="index.html">
+            <span class="brand-mark">RK</span>
+            <span class="brand-name">RAJATP KPS <small>REUNION 2027</small></span>
+          </a>
+          <div class="footer-links">
+            <a href="about.html" data-i18n-nav="navAbout">আমাদের সম্পর্কে</a>
+            <a href="events.html" data-i18n-nav="navEvents">ইভেন্ট ও অনুষ্ঠান</a>
+            <a href="gallery.html" data-i18n-nav="navGallery">মেমোরিজ / গ্যালারি</a>
+            <a href="registration.html" data-i18n-nav="navRegistration">নিবন্ধন</a>
+            <a href="participants.html" data-i18n-nav="navParticipants">অংশগ্রহণকারী তালিকা</a>
+            <a href="contact.html" data-i18n-nav="navContact">যোগাযোগ</a>
+          </div>
+        </div>
+        <div class="footer-copy" data-i18n="footerText">© ২০২৭ Rajatp KPS Reunion. সবার জন্য ভালোবাসা।</div>
+      </footer>`;
+  }
+
+  const slider = document.getElementById("heroSlider");
+  if (slider) {
+    const slides = [...slider.querySelectorAll(".hero-slide")];
+    const dots = [...slider.querySelectorAll(".slider-dots button")];
+    let currentSlide = 0;
+    let sliderTimer;
+    const showSlide = (index) => {
+      currentSlide = (index + slides.length) % slides.length;
+      slides.forEach((slide, slideIndex) => slide.classList.toggle("active", slideIndex === currentSlide));
+      dots.forEach((dot, dotIndex) => dot.classList.toggle("active", dotIndex === currentSlide));
+    };
+    const restartSlider = () => {
+      clearInterval(sliderTimer);
+      sliderTimer = setInterval(() => showSlide(currentSlide + 1), 3000);
+    };
+    slider.querySelector(".slider-prev").addEventListener("click", () => { showSlide(currentSlide - 1); restartSlider(); });
+    slider.querySelector(".slider-next").addEventListener("click", () => { showSlide(currentSlide + 1); restartSlider(); });
+    dots.forEach((dot) => dot.addEventListener("click", () => { showSlide(Number(dot.dataset.go)); restartSlider(); }));
+    slider.addEventListener("mouseenter", () => clearInterval(sliderTimer));
+    slider.addEventListener("mouseleave", restartSlider);
+    restartSlider();
+  }
+
+  applyLanguage();
+
+  const countdown = document.getElementById("countdown");
+  if (countdown) {
+    const target = new Date(countdown.dataset.date).getTime();
+    function updateCountdown() {
+      let distance = target - Date.now();
+      if (distance < 0) distance = 0;
+      const day = 86400000;
+      const hour = 3600000;
+      const minute = 60000;
+      document.getElementById("days").textContent = String(Math.floor(distance / day)).padStart(3, "0");
+      document.getElementById("hours").textContent = String(Math.floor((distance % day) / hour)).padStart(2, "0");
+      document.getElementById("minutes").textContent = String(Math.floor((distance % hour) / minute)).padStart(2, "0");
+      document.getElementById("seconds").textContent = String(Math.floor((distance % minute) / 1000)).padStart(2, "0");
+    }
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+  }
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) entry.target.classList.add("visible");
+    });
+  }, { threshold: 0.12 });
+  document.querySelectorAll(".reveal").forEach((element) => observer.observe(element));
+
+  const form = document.getElementById("contactForm");
+  if (form) {
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+      document.getElementById("formStatus").textContent = "ধন্যবাদ! তোমার বার্তা সংরক্ষিত হয়েছে।";
+      form.reset();
+    });
+  }
+
+  const registrationForm = document.getElementById("registrationForm");
+  if (registrationForm) {
+    registrationForm.addEventListener("submit", (event) => {
+      event.preventDefault();
+      document.getElementById("registrationStatus").textContent =
+        config.language === "bn" ? "নিবন্ধন সফল হয়েছে। ধন্যবাদ!" : "Registration submitted successfully. Thank you!";
+      registrationForm.reset();
+    });
+  }
+
+  const participantSearch = document.getElementById("participantSearch");
+  if (participantSearch) {
+    participantSearch.addEventListener("input", () => {
+      const query = participantSearch.value.toLowerCase().trim();
+      document.querySelectorAll(".participant-card").forEach((card) => {
+        card.hidden = !card.textContent.toLowerCase().includes(query);
+      });
+    });
+  }
+
+  if (window.matchMedia("(pointer: fine)").matches) {
+    const cursorDot = document.createElement("span");
+    const cursorRing = document.createElement("span");
+    cursorDot.className = "cursor-dot";
+    cursorRing.className = "cursor-ring";
+    document.body.append(cursorDot, cursorRing);
+
+    let mouseX = -100;
+    let mouseY = -100;
+    let ringX = -100;
+    let ringY = -100;
+
+    window.addEventListener("mousemove", (event) => {
+      mouseX = event.clientX;
+      mouseY = event.clientY;
+      cursorDot.style.transform = `translate(${mouseX}px, ${mouseY}px)`;
+    });
+
+    function animateCursor() {
+      ringX += (mouseX - ringX) * 0.16;
+      ringY += (mouseY - ringY) * 0.16;
+      cursorRing.style.transform = `translate(${ringX}px, ${ringY}px)`;
+      requestAnimationFrame(animateCursor);
+    }
+    animateCursor();
+
+    const magneticTargets = document.querySelectorAll(
+      "a, button, .participant-card, .gallery-item, .info-card, input, textarea, select"
+    );
+
+    magneticTargets.forEach((target) => {
+      target.addEventListener("mouseenter", () => {
+        document.body.classList.add("cursor-active");
+        cursorRing.classList.add("cursor-hover");
+      });
+      target.addEventListener("mouseleave", () => {
+        document.body.classList.remove("cursor-active");
+        cursorRing.classList.remove("cursor-hover");
+        target.style.transform = "";
+      });
+      target.addEventListener("mousemove", (event) => {
+        const rect = target.getBoundingClientRect();
+        const x = event.clientX - rect.left - rect.width / 2;
+        const y = event.clientY - rect.top - rect.height / 2;
+        const strength = target.matches(".participant-card, .gallery-item, .info-card") ? 0.08 : 0.12;
+        target.style.transform = `translate(${x * strength}px, ${y * strength}px)`;
+      });
+    });
+  }
+})();

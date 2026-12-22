@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>নিবন্ধন — Reunion 2027</title>
+  <link rel="icon" type="image/svg+xml" href="assets/images/favicon1.svg?v=4">
+  <link rel="shortcut icon" href="assets/images/favicon1.svg?v=4">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <div id="header"></div>
+  <main>
+    <section class="page-hero reveal">
+      <span class="eyebrow" data-i18n="registrationEyebrow">Reunion 2027</span>
+      <h1 data-i18n-html="registrationTitle">অংশগ্রহণের জন্য <em>নিবন্ধন</em></h1>
+    </section>
+    <section class="registration-section">
+      <form class="registration-form reveal" id="registrationForm">
+        <div class="form-grid">
+          <label>পূর্ণ নাম *<input type="text" name="name" required placeholder="আপনার নাম"></label>
+          <label>ব্যাচ / বছর *<input type="text" name="batch" required placeholder="যেমন: SSC 2015"></label>
+          <label>মোবাইল নম্বর *<input type="tel" name="phone" required placeholder="+880"></label>
+          <label>ইমেইল<input type="email" name="email" placeholder="name@example.com"></label>
+        </div>
+        <label>উপস্থিতি *
+          <select name="attendance" required>
+            <option value="">একটি বিকল্প বেছে নিন</option>
+            <option value="attending">আমরা অংশগ্রহণ করছি</option>
+            <option value="family">পরিবারসহ অংশগ্রহণ করছি</option>
+            <option value="not-sure">এখনও নিশ্চিত নই</option>
+          </select>
+        </label>
+        <label>বার্তা<textarea name="message" rows="4" placeholder="আপনি কীভাবে আমাদের সাথে যোগাযোগ করতে চান?"></textarea></label>
+        <button class="btn btn-primary" type="submit">নিবন্ধন জমা দিন <span>→</span></button>
+        <p class="form-status" id="registrationStatus"></p>
+      </form>
+    </section>
+  </main>
+  <div id="footer"></div>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>
