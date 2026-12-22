@@ -9,7 +9,7 @@
       noticeLabel:"নোটিশ", notice1:"Reunion 2027-এর নিবন্ধন এখন শুরু।", notice2:"নিজের পুরনো ছবি গ্যালারিতে যোগ করতে যোগাযোগ করুন।", notice3:"তারিখ ও ভেন্যু পরবর্তীতে জানানো হবে।",
       heroEyebrow:"একসাথে আবার • ২০২৭", heroTitle:"পুরনো বন্ধন,<br><em>নতুন স্মৃতি</em>", heroText:"যেখানে মিশবে পুরোনো হাসি আর নতুন গল্প। আমাদের Reunion 2027-এর এই বিশেষ যাত্রায় তোমার জন্য আমন্ত্রণ রইল।",
       viewEvents:"ইভেন্ট দেখুন", memories:"স্মৃতিচিহ্ন", heroSlideLabel:"চিরকালের বন্ধু",
-      navHome:"Home", navAbout:"About Us", navEvents:"Events", navGallery:"Gallery", navParticipants:"Participants", navRegistration:"Registration", navNotice:"Notice", navContact:"Contact",
+      navHome:"হোম", navAbout:"আমাদের সম্পর্কে", navEvents:"ইভেন্টস", navGallery:"গ্যালারি", navParticipants:"অংশগ্রহণকারী", navRegistration:"নিবন্ধন", navNotice:"নোটিশ", navContact:"যোগাযোগ",
       countdownEyebrow:"এখনই প্রস্তুতি শুরু", countdownTitle:"Reunion শুরু হতে বাকি", days:"দিন", hours:"ঘণ্টা", minutes:"মিনিট", seconds:"সেকেন্ড",
       storyEyebrow:"আমাদের গল্প", storyTitle:"হাজার স্মৃতি,<br>একটা পরিবার", storyText:"বিদ্যালয়ের বাগান, শ্রেণিকক্ষের হাসি আর বন্ধুত্বের প্রতিটা মুহূর্ত আজও হৃদয়ে জীবন্ত। এই Reunion কেবল একটি অনুষ্ঠান নয়—এটি আবার ফিরে পাওয়া পথ।", storyLink:"আমাদের গল্প পড়ুন",
       footerText:"© ২০২৭ Rajatp KPS Reunion. সবার জন্য ভালোবাসা।",
@@ -78,7 +78,7 @@
             <a href="events.html" data-page="events.html" data-i18n-nav="navEvents">Events</a>
             <a href="gallery.html" data-page="gallery.html" data-i18n-nav="navGallery">Gallery</a>
             <a href="participants.html" data-page="participants.html" data-i18n-nav="navParticipants">Participants</a>
-            <a class="registration-link" href="registration.html" data-page="registration.html" aria-label="নিবন্ধন">
+            <a class="registration-link nav-cta" href="registration.html" data-page="registration.html" aria-label="নিবন্ধন">
               <svg class="registration-icon" viewBox="0 0 24 24" aria-hidden="true">
                 <path d="M15 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-10"></path>
                 <path d="M9 14l7-7 3 3-7 7H9v-3z"></path>
@@ -87,7 +87,7 @@
               <span data-i18n-nav="navRegistration">Registration</span>
             </a>
             <a href="index.html#notice" data-i18n-nav="navNotice">Notice</a>
-            <a class="nav-cta" href="contact.html" data-page="contact.html" data-i18n-nav="navContact">Contact</a>
+            <a href="contact.html" data-page="contact.html" data-i18n-nav="navContact">যোগাযোগ</a>
           </div>
           <div class="header-tools">
             <div class="language-switch" aria-label="Language">
