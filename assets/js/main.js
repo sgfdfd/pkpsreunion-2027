@@ -6,7 +6,7 @@
 
   const translations = {
     bn: {
-      noticeLabel:"নোটিশ", notice1:"Reunion 2027-এর নিবন্ধন এখন শুরু।", notice2:"নিজের পুরনো ছবি গ্যালারিতে যোগ করতে যোগাযোগ করুন।", notice3:"তারিখ ও ভেন্যু পরবর্তীতে জানানো হবে।",
+      noticeLabel:"নোটিশ", notice1:"Reunion 2027-এর ওয়েবসাইট লাইভ হয়েছে; নিবন্ধন এখন শুরু।", notice2:'সকল ব্যাচের জন্য নিবন্ধন করতে <a href="registration.html">এখানে ক্লিক করুন</a>।', notice3:"চূড়ান্ত তারিখ, ভেন্যু ও আপডেট শীঘ্রই জানানো হবে।",
       heroEyebrow:"একসাথে আবার • ২০২৭", heroTitle:"পুরনো বন্ধন,<br><em>নতুন স্মৃতি</em>", heroText:"যেখানে মিশবে পুরোনো হাসি আর নতুন গল্প। আমাদের Reunion 2027-এর এই বিশেষ যাত্রায় তোমার জন্য আমন্ত্রণ রইল।",
       viewEvents:"ইভেন্ট দেখুন", memories:"স্মৃতিচিহ্ন", heroSlideLabel:"চিরকালের বন্ধু",
       navHome:"হোম", navAbout:"আমাদের সম্পর্কে", navEvents:"ইভেন্টস", navGallery:"গ্যালারি", navParticipants:"অংশগ্রহণকারী", navRegistration:"নিবন্ধন", navNotice:"নোটিশ", navContact:"যোগাযোগ",
@@ -21,7 +21,7 @@
       participantsEyebrow:"যারা আসছেন", participantsTitle:"অংশগ্রহণকারী <em>তালিকা</em>"
     },
     en: {
-      noticeLabel:"NOTICE", notice1:"Registration for Reunion 2027 has started.", notice2:"Contact us to add your old photos to the gallery.", notice3:"Date and venue will be announced later.",
+      noticeLabel:"NOTICE", notice1:"The Reunion 2027 website is live; registration has started.", notice2:'Registration is open for all batches. <a href="registration.html">Click here</a> to register.', notice3:"The final date, venue, and updates will be announced soon.",
       heroEyebrow:"TOGETHER AGAIN • 2027", heroTitle:"Old friendships,<br><em>new memories</em>", heroText:"A place where old smiles and new stories meet. We warmly invite you to Reunion 2027.",
       viewEvents:"View events", memories:"Memories", heroSlideLabel:"Friends forever",
       navHome:"Home", navAbout:"About Us", navEvents:"Events", navGallery:"Gallery", navParticipants:"Participants", navRegistration:"Registration", navNotice:"Notice", navContact:"Contact",
