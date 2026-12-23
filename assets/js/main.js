@@ -22,7 +22,7 @@
     },
     en: {
       noticeLabel:"NOTICE", notice1:"The Reunion 2027 website is live; registration has started.", notice2:'Registration is open for all batches. <a href="registration.html">Click here</a> to register.', notice3:"The final date, venue, and updates will be announced soon.",
-      heroEyebrow:"TOGETHER AGAIN • 2027", heroTitle:"Old friendships,<br><em>new memories</em>", heroText:"A place where old smiles and new stories meet. We warmly invite you to Reunion 2027.",
+      heroEyebrow:"TOGETHER AGAIN • 2027", heroTitle:"Old bonds,<br><em>new memories</em>", heroText:"Where old smiles meet new stories. We warmly invite you to join this special journey of Reunion 2027.",
       viewEvents:"View events", memories:"Memories", heroSlideLabel:"Friends forever",
       navHome:"Home", navAbout:"About Us", navEvents:"Events", navGallery:"Gallery", navParticipants:"Participants", navRegistration:"Registration", navNotice:"Notice", navContact:"Contact",
       countdownEyebrow:"PREPARATION STARTS NOW", countdownTitle:"Reunion starts in", days:"Days", hours:"Hours", minutes:"Minutes", seconds:"Seconds",
