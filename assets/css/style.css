@@ -13,7 +13,7 @@
 
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
-body { margin: 0; font-family: "DM Sans", "Noto Serif Bengali", sans-serif; color: var(--ink); background: var(--cream); font-size: 16px; }
+body { margin: 0; font-family: "DM Sans", "Noto Serif Bengali", sans-serif; color: var(--ink); background: var(--cream); font-size: 17px; }
 a { color: inherit; text-decoration: none; }
 img { max-width: 100%; }
 
@@ -124,8 +124,8 @@ img { max-width: 100%; }
 
 .nav-wrap {
   width: min(1380px, calc(100% - 64px));
-  grid-template-columns: 210px minmax(0, 1fr) 108px;
-  gap: 16px;
+  grid-template-columns: 220px minmax(0, 1fr) 116px;
+  gap: 20px;
 }
 
 .header-logo {
@@ -135,13 +135,13 @@ img { max-width: 100%; }
 
 .nav-links {
   justify-content: flex-end;
-  gap: 2px;
+  gap: 4px;
 }
 
 .nav-links a {
-  padding: 11px 9px;
+  padding: 12px 10px;
   font-family: "DM Sans", "Noto Serif Bengali", sans-serif;
-  font-size: 16px;
+  font-size: 17px;
   font-weight: 700;
   letter-spacing: 0.1px;
   color: #52675e;
@@ -185,7 +185,7 @@ img { max-width: 100%; }
 }
 
 .nav-cta {
-  min-width: 128px;
+  min-width: 136px;
   margin-left: 6px;
   padding: 12px 18px !important;
   border: 0 !important;
@@ -692,5 +692,126 @@ h1, h2 { font-family: "Noto Serif Bengali", Georgia, serif; }
     animation-iteration-count: 1 !important;
     transition-duration: .01ms !important;
     scroll-behavior: auto !important;
+  }
+}
+
+/* Larger, clearer typography and organized page sections */
+.eyebrow {
+  font-size: 14px;
+  letter-spacing: 2.8px;
+}
+
+.hero h1 {
+  font-size: clamp(58px, 6.4vw, 88px);
+}
+
+.hero-content > p,
+.story-copy p,
+.info-card p,
+.timeline-item p,
+.contact-copy p {
+  font-size: 19px;
+  line-height: 1.78;
+}
+
+.btn {
+  min-height: 56px;
+  font-size: 17px;
+}
+
+.section-heading h2 {
+  font-size: 46px;
+}
+
+.story-copy h2 {
+  font-size: 52px;
+}
+
+.page-hero h1 {
+  font-size: clamp(54px, 6vw, 74px);
+}
+
+.info-card h2,
+.timeline-item h2 {
+  font-size: 30px;
+}
+
+.contact-copy h1 {
+  font-size: 68px;
+}
+
+.participant-card h2 {
+  font-size: 20px;
+}
+
+.participant-card p,
+.gallery-item figcaption,
+.participant-toolbar label,
+.registration-form label,
+.contact-form label {
+  font-size: 14.5px;
+}
+
+.notice-label {
+  min-width: 120px;
+  font-size: 15px;
+  letter-spacing: .5px;
+}
+
+.notice-track span {
+  font-size: 16px;
+}
+
+@media (max-width: 1180px) {
+  .nav-links a {
+    font-size: 16px;
+  }
+}
+
+@media (max-width: 600px) {
+  body {
+    font-size: 16px;
+  }
+
+  .eyebrow {
+    font-size: 12.5px;
+  }
+
+  .hero h1 {
+    font-size: 52px;
+  }
+
+  .hero-content > p,
+  .story-copy p,
+  .info-card p,
+  .timeline-item p,
+  .contact-copy p {
+    font-size: 17px;
+  }
+
+  .section-heading h2 {
+    font-size: 38px;
+  }
+
+  .story-copy h2 {
+    font-size: 40px;
+  }
+
+  .page-hero h1 {
+    font-size: 44px;
+  }
+
+  .contact-copy h1 {
+    font-size: 48px;
+  }
+
+  .notice-label {
+    min-width: 78px;
+    font-size: 12px;
+  }
+
+  .notice-track span {
+    min-width: 320px;
+    font-size: 13.5px;
   }
 }
