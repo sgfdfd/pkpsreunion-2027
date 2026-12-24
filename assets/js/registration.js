@@ -249,7 +249,16 @@ form.addEventListener("submit", async (event) => {
       });
     }
 
-    await batch.commit();
+    let timeoutId;
+    await Promise.race([
+      batch.commit(),
+      new Promise((_, reject) => {
+        timeoutId = window.setTimeout(() => {
+          reject(new Error("Firebase write timed out"));
+        }, 20000);
+      })
+    ]);
+    window.clearTimeout(timeoutId);
     status.textContent = text(registration.publicConsent ? "registrationSuccess" : "registrationSuccessPrivate");
     savedFieldsByType[selectedType] = {};
     renderFields();

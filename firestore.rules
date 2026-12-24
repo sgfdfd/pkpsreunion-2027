@@ -58,7 +58,7 @@ service cloud.firestore {
     }
 
     match /registrations/{registrationId} {
-      allow create: if request.app != null && validRegistration(request.resource.data);
+      allow create: if validRegistration(request.resource.data);
       allow read, update, delete: if false;
     }
 
@@ -74,7 +74,6 @@ service cloud.firestore {
         && request.resource.data.registrationType in ['alumni', 'student', 'guardian', 'other']
         && request.resource.data.campus in ['1', '2']
         && request.resource.data.academicYear is string
-        && request.app != null
         && matchingPublicParticipant(participantId);
       allow update, delete: if false;
     }
