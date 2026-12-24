@@ -1,3 +1,6 @@
 [build]
   command = "npm run build"
   publish = "dist"
+
+[build.environment]
+  VITE_FIREBASE_APPCHECK_SITE_KEY = "6Lcf4k8uAAAAAN8OFgUpq0rhzO8xF0Bd7tiozqqy"
