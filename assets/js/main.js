@@ -6,7 +6,7 @@
 
   const translations = {
     bn: {
-      noticeLabel:"নোটিশ", notice1:"Reunion 2027-এর ওয়েবসাইট লাইভ হয়েছে; নিবন্ধন এখন শুরু।", notice2:'সকল ব্যাচের জন্য নিবন্ধন করতে <a href="registration.html">এখানে ক্লিক করুন</a>।', notice3:"চূড়ান্ত তারিখ, ভেন্যু ও আপডেট শীঘ্রই জানানো হবে।",
+      noticeLabel:"নোটিশ", notice1:"ওয়েবসাইট পরীক্ষামূলকভাবে চালু করা হয়েছে; রেজিস্ট্রেশন এখনো শুরু হয়নি।", notice2:"নিবন্ধন শুরু হলে নিয়মিত আপডেট দেখুন।", notice3:"চূড়ান্ত তারিখ, ভেন্যু ও অন্যান্য তথ্য শীঘ্রই জানানো হবে।",
       heroEyebrow:"একসাথে আবার • ২০২৭", heroTitle:"ফিরে যাই<br><em>সেই চেনা আঙিনায়</em>", heroText:"ব্যস্ততার ভিড়ে হারিয়ে যাওয়া সেই সোনালি দিনগুলো আবারও ফিরে পাওয়ার পালা। পুরোনো হাসি আর নতুন গল্পের ডালি নিয়ে আমরা জড়ো হচ্ছি এক ছাদের নিচে। পুনর্মিলনী ২০২৭-এর এই প্রাণের মেলায় তোমার অপেক্ষায়।",
       viewEvents:"ইভেন্ট দেখুন", memories:"স্মৃতিচিহ্ন", heroSlideLabel:"চিরকালের বন্ধু",
       navHome:"হোম", navAbout:"আমাদের সম্পর্কে", navEvents:"ইভেন্টস", navGallery:"গ্যালারি", navParticipants:"অংশগ্রহণকারী", navRegistration:"নিবন্ধন", navNotice:"নোটিশ", navContact:"যোগাযোগ",
@@ -45,7 +45,7 @@
       participantsEyebrow:"যারা আসছেন", participantsTitle:"অংশগ্রহণকারী <em>তালিকা</em>"
     },
     en: {
-      noticeLabel:"NOTICE", notice1:"The Reunion 2027 website is live; registration has started.", notice2:'Registration is open for all batches. <a href="registration.html">Click here</a> to register.', notice3:"The final date, venue, and updates will be announced soon.",
+      noticeLabel:"NOTICE", notice1:"The website is currently running in test mode; registration has not started yet.", notice2:"Please check regularly for updates when registration opens.", notice3:"The final date, venue, and other details will be announced soon.",
       heroEyebrow:"TOGETHER AGAIN • 2027", heroTitle:"Let us return<br><em>to those familiar grounds</em>", heroText:"It is time to rediscover those golden days lost in the rush of life. With old smiles and new stories, we are gathering under one roof. We look forward to seeing you at Reunion 2027.",
       viewEvents:"View events", memories:"Memories", heroSlideLabel:"Friends forever",
       navHome:"Home", navAbout:"About Us", navEvents:"Events", navGallery:"Gallery", navParticipants:"Participants", navRegistration:"Registration", navNotice:"Notice", navContact:"Contact",
