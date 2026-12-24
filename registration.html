@@ -6,7 +6,7 @@
   <title>নিবন্ধন — Reunion 2027</title>
   <link rel="icon" type="image/svg+xml" href="assets/images/favicon1.svg?v=4">
   <link rel="shortcut icon" href="assets/images/favicon1.svg?v=4">
-  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/style.css?v=20261224a">
 </head>
 <body>
   <div id="header"></div>
@@ -17,27 +17,66 @@
     </section>
     <section class="registration-section">
       <form class="registration-form reveal" id="registrationForm">
-        <div class="form-grid">
-          <label>পূর্ণ নাম *<input type="text" name="name" required placeholder="আপনার নাম"></label>
-          <label>ব্যাচ / বছর *<input type="text" name="batch" required placeholder="যেমন: SSC 2015"></label>
-          <label>মোবাইল নম্বর *<input type="tel" name="phone" required placeholder="+880"></label>
-          <label>ইমেইল<input type="email" name="email" placeholder="name@example.com"></label>
-        </div>
-        <label>উপস্থিতি *
-          <select name="attendance" required>
-            <option value="">একটি বিকল্প বেছে নিন</option>
-            <option value="attending">আমরা অংশগ্রহণ করছি</option>
-            <option value="family">পরিবারসহ অংশগ্রহণ করছি</option>
-            <option value="not-sure">এখনও নিশ্চিত নই</option>
-          </select>
-        </label>
-        <label>বার্তা<textarea name="message" rows="4" placeholder="আপনি কীভাবে আমাদের সাথে যোগাযোগ করতে চান?"></textarea></label>
-        <button class="btn btn-primary" type="submit">নিবন্ধন জমা দিন <span>→</span></button>
-        <p class="form-status" id="registrationStatus"></p>
+        <section id="registrationTypeStep" class="registration-step" aria-labelledby="registrationTypeTitle">
+          <div class="registration-step-heading">
+            <span class="registration-step-number">01</span>
+            <div>
+              <h2 id="registrationTypeTitle" data-i18n="registrationTypeTitle">আপনার নিবন্ধনের ধরন বেছে নিন</h2>
+              <p data-i18n="registrationTypeHelp">পরের ধাপে প্রয়োজনীয় তথ্য পূরণ করুন।</p>
+            </div>
+          </div>
+          <div class="registration-type-grid">
+            <button class="registration-type-card" type="button" data-registration-type="alumni" aria-pressed="false">
+              <span class="registration-type-icon" aria-hidden="true">01</span>
+              <strong data-i18n="typeAlumni">প্রাক্তন শিক্ষার্থী</strong>
+              <span data-i18n="typeAlumniHelp">ব্যাচ ২০০১–২০২৬</span>
+            </button>
+            <button class="registration-type-card" type="button" data-registration-type="student" aria-pressed="false">
+              <span class="registration-type-icon" aria-hidden="true">02</span>
+              <strong data-i18n="typeStudent">বর্তমান শিক্ষার্থী</strong>
+              <span data-i18n="typeStudentHelp">বর্তমানে অধ্যয়নরত</span>
+            </button>
+            <button class="registration-type-card" type="button" data-registration-type="guardian" aria-pressed="false">
+              <span class="registration-type-icon" aria-hidden="true">03</span>
+              <strong data-i18n="typeGuardian">অভিভাবক</strong>
+              <span data-i18n="typeGuardianHelp">শিক্ষার্থীর তথ্যসহ</span>
+            </button>
+            <button class="registration-type-card" type="button" data-registration-type="other" aria-pressed="false">
+              <span class="registration-type-icon" aria-hidden="true">04</span>
+              <strong data-i18n="typeOther">অন্যান্য</strong>
+              <span data-i18n="typeOtherHelp">অন্যান্য অতিথি</span>
+            </button>
+          </div>
+          <button class="btn btn-primary" id="continueRegistration" type="button" disabled>
+            <span data-i18n="continueRegistration">পরবর্তী ধাপ</span><span>→</span>
+          </button>
+        </section>
+
+        <section id="registrationDetailsStep" class="registration-step" aria-labelledby="registrationDetailsTitle" hidden>
+          <div class="registration-step-heading">
+            <button class="registration-back" id="backToRegistrationType" type="button" aria-label="আগের ধাপে ফিরুন">←</button>
+            <div>
+              <span class="registration-step-kicker" data-i18n="registrationDetailsKicker">ধাপ ০২</span>
+              <h2 id="registrationDetailsTitle" data-i18n="registrationDetailsTitle">আপনার তথ্য</h2>
+              <p id="selectedRegistrationType"></p>
+            </div>
+          </div>
+          <div class="form-grid" id="registrationFields"></div>
+          <label class="registration-consent">
+            <input id="publicConsent" name="publicConsent" type="checkbox">
+            <span data-i18n="publicConsent">অংশগ্রহণকারীদের তালিকায় আমার নাম, ধরন, ক্যাম্পাস ও ব্যাচ/শ্রেণি দেখাতে সম্মতি দিচ্ছি।</span>
+          </label>
+          <p class="registration-privacy" data-i18n="registrationPrivacy">আপনার ফোন নম্বর, টি-শার্টের মাপ ও অতিথির তথ্য ব্যক্তিগত থাকবে।</p>
+          <button class="btn btn-primary" id="submitRegistration" type="submit">
+            <span data-i18n="submitRegistration">নিবন্ধন জমা দিন</span><span>→</span>
+          </button>
+          <p class="form-status" id="registrationStatus" role="status" aria-live="polite"></p>
+        </section>
       </form>
     </section>
   </main>
   <div id="footer"></div>
-  <script src="assets/js/main.js?v=20261223b"></script>
+  <script src="assets/js/main.js?v=20261224a"></script>
+  <script type="module" src="assets/js/registration.js"></script>
 </body>
 </html>

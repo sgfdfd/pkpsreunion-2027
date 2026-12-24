@@ -6,7 +6,7 @@
   <title>অংশগ্রহণকারী তালিকা — Reunion 2027</title>
   <link rel="icon" type="image/svg+xml" href="assets/images/favicon1.svg?v=4">
   <link rel="shortcut icon" href="assets/images/favicon1.svg?v=4">
-  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/style.css?v=20261224a">
 </head>
 <body>
   <div id="header"></div>
@@ -17,20 +17,15 @@
     </section>
     <section class="participants-section">
       <div class="participant-toolbar">
-        <label for="participantSearch">নাম খুঁজুন</label>
-        <input id="participantSearch" type="search" placeholder="নাম বা ব্যাচ লিখুন">
+        <label for="participantSearch" data-i18n="participantSearchLabel">নাম খুঁজুন</label>
+        <input id="participantSearch" type="search" placeholder="নাম বা ব্যাচ লিখুন" data-i18n-placeholder="participantSearchPlaceholder">
       </div>
-      <div class="participant-grid" id="participantGrid">
-        <article class="participant-card reveal"><div class="participant-avatar">আর</div><div><h2>আব্দুল রহমান</h2><p>SSC Batch 2012</p></div></article>
-        <article class="participant-card reveal"><div class="participant-avatar">সা</div><div><h2>সাবিনা আক্তার</h2><p>SSC Batch 2013</p></div></article>
-        <article class="participant-card reveal"><div class="participant-avatar">মি</div><div><h2>মিরাজ হোসেন</h2><p>SSC Batch 2012</p></div></article>
-        <article class="participant-card reveal"><div class="participant-avatar">না</div><div><h2>নাবিলা ইসলাম</h2><p>SSC Batch 2014</p></div></article>
-        <article class="participant-card reveal"><div class="participant-avatar">শি</div><div><h2>শিমুল খান</h2><p>SSC Batch 2011</p></div></article>
-        <article class="participant-card reveal"><div class="participant-avatar">তা</div><div><h2>তাসনিম জাহান</h2><p>SSC Batch 2014</p></div></article>
-      </div>
+      <p class="participant-list-status" id="participantStatus" role="status" aria-live="polite" data-i18n="participantLoading">নিবন্ধিতদের তালিকা লোড হচ্ছে…</p>
+      <div class="participant-grid" id="participantGrid" aria-live="polite"></div>
     </section>
   </main>
   <div id="footer"></div>
-  <script src="assets/js/main.js?v=20261223b"></script>
+  <script src="assets/js/main.js?v=20261224a"></script>
+  <script type="module" src="assets/js/participants.js"></script>
 </body>
 </html>
